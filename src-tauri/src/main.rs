@@ -7,6 +7,7 @@ use tauri::{
 
 fn show_main(app: &tauri::AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
+        let _ = w.set_skip_taskbar(false);
         let _ = w.unminimize();
         let _ = w.show();
         let _ = w.set_focus();
@@ -15,6 +16,9 @@ fn show_main(app: &tauri::AppHandle) {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            show_main(app);
+        }))
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
@@ -49,6 +53,7 @@ fn main() {
             if let WindowEvent::CloseRequested { api, .. } = ev {
                 api.prevent_close();
                 let _ = w.hide();
+                let _ = w.set_skip_taskbar(true);
             }
         })
         .run(tauri::generate_context!())
