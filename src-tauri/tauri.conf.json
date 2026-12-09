@@ -1,11 +1,23 @@
 {
   "productName": "NEP",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "identifier": "vn.nep.app",
   "build": { "frontendDist": "../src" },
   "app": {
     "withGlobalTauri": true,
-    "windows": [{ "label": "main", "title": "NẾP – Your Personal Assistant", "width": 1280, "height": 820, "minWidth": 900, "minHeight": 600 }],
+    "windows": [{
+      "label": "main",
+      "title": "NẾP – Your Personal Assistant",
+      "width": 1280,
+      "height": 820,
+      "minWidth": 480,
+      "minHeight": 420,
+      "resizable": true,
+      "maximizable": true,
+      "minimizable": true,
+      "decorations": true,
+      "center": true
+    }],
     "security": { "csp": null }
   },
   "bundle": {
