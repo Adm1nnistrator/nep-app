@@ -15,7 +15,7 @@ fn show_main(app: &tauri::AppHandle) {
 }
 
 #[tauri::command]
-fn open_pane_window(app: tauri::AppHandle, pane: String, title: String) -> Result<(), String> {
+async fn open_pane_window(app: tauri::AppHandle, pane: String, title: String) -> Result<(), String> {
     let label = format!("pane-{}", pane);
     if let Some(w) = app.get_webview_window(&label) {
         let _ = w.unminimize();
@@ -23,13 +23,14 @@ fn open_pane_window(app: tauri::AppHandle, pane: String, title: String) -> Resul
         let _ = w.set_focus();
         return Ok(());
     }
-    let url = format!("index.html?pane={}", pane);
-    WebviewWindowBuilder::new(&app, &label, WebviewUrl::App(url.into()))
+    let init = format!("window.__NEP_PANE__={:?};", pane);
+    WebviewWindowBuilder::new(&app, &label, WebviewUrl::App("index.html".into()))
         .title(&title)
         .inner_size(680.0, 620.0)
         .min_inner_size(360.0, 320.0)
         .resizable(true)
         .shadow(false)
+        .initialization_script(&init)
         .build()
         .map_err(|e| e.to_string())?;
     Ok(())

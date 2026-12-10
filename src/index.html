@@ -183,7 +183,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const THEMES={"Mint Green":["#e6f4f1","#ffffff","#12302b","#0f7b5a"],"Ocean Blue":["#e3eefa","#ffffff","#10294a","#1565c0"],"Lavender":["#efe9fb","#ffffff","#2a1f4d","#6a4fc4"],"Soft Pink":["#fbe9ef","#ffffff","#4a1f31","#c2457a"],"Cream Beige":["#f5eee0","#fffdf8","#3b3023","#a0702d"],"Dark Mode":["#12191c","#1d272b","#e6efec","#2fbf96"],"Minimal White":["#f3f3f3","#ffffff","#1a1a1a","#333333"]};
 const KEYS=["bg","card","ink","acc","warn","danger","ok","folder"],KN={bg:"Nền tổng thể",card:"Nền khu vực",ink:"Màu chữ",acc:"Màu nút / tiêu đề",warn:"Cảnh báo",danger:"Quá hạn",ok:"Hoàn thành",folder:"Màu folder"};
 const DEF={bg:"#e6f4f1",card:"#ffffff",ink:"#12302b",acc:"#0f7b5a",warn:"#e8890c",danger:"#d92d2d",ok:"#1fa356",folder:"#f7b928"};
-const APP_VER="1.2.0",REPO="Adm1nnistrator/nep-app";
+const APP_VER="1.2.1",REPO="Adm1nnistrator/nep-app";
 let S;
 function seed(){return{schemaVer:2,ws:"My Workspace",warn:60,colors:{...DEF},cur:null,curDoc:null,tasks:[],folders:[],docs:[]}}
 function migrateState(o){
@@ -359,7 +359,7 @@ $("#updb").onclick=openUpdateDlg;
 /* layout, zoom & detached sub-windows */
 const PANES=[{id:"today",name:"Việc cần hoàn thành hôm nay"},{id:"tasks",name:"Danh sách công việc"},{id:"folders",name:"Tài liệu của tôi"},{id:"editor",name:"Soạn thảo tài liệu"}];
 const PNAME=Object.fromEntries(PANES.map(p=>[p.id,p.name]));
-const POP_PANE=(()=>{const p=new URLSearchParams(location.search).get("pane");if(p&&PNAME[p])return p;try{const lb=window.__TAURI__?.window?.getCurrentWindow?.().label||"";if(lb.startsWith("pane-")&&PNAME[lb.slice(5)])return lb.slice(5)}catch(e){}return null})();
+const POP_PANE=(()=>{if(window.__NEP_PANE__&&PNAME[window.__NEP_PANE__])return window.__NEP_PANE__;const p=new URLSearchParams(location.search).get("pane");if(p&&PNAME[p])return p;try{const lb=window.__TAURI__?.window?.getCurrentWindow?.().label||"";if(lb.startsWith("pane-")&&PNAME[lb.slice(5)])return lb.slice(5)}catch(e){}return null})();
 const DEF_LAY=()=>({mode:"grid",order:PANES.map(p=>p.id),hidden:{},span:{},popped:{},stats:true,fullWidth:true,fitHeight:true,colSplit:50,rowSplit:50,zoom:1,popZoom:{}});
 const PRESETS=[
   {id:"grid",label:"Lưới 2×2",apply:l=>({...DEF_LAY(),zoom:l.zoom||1,popZoom:l.popZoom||{}})},
