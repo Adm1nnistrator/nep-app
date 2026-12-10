@@ -2,7 +2,7 @@
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    Manager, WindowEvent,
+    Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent,
 };
 
 fn show_main(app: &tauri::AppHandle) {
@@ -14,6 +14,27 @@ fn show_main(app: &tauri::AppHandle) {
     }
 }
 
+#[tauri::command]
+fn open_pane_window(app: tauri::AppHandle, pane: String, title: String) -> Result<(), String> {
+    let label = format!("pane-{}", pane);
+    if let Some(w) = app.get_webview_window(&label) {
+        let _ = w.unminimize();
+        let _ = w.show();
+        let _ = w.set_focus();
+        return Ok(());
+    }
+    let url = format!("index.html?pane={}", pane);
+    WebviewWindowBuilder::new(&app, &label, WebviewUrl::App(url.into()))
+        .title(&title)
+        .inner_size(680.0, 620.0)
+        .min_inner_size(360.0, 320.0)
+        .resizable(true)
+        .shadow(false)
+        .build()
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
@@ -23,6 +44,7 @@ fn main() {
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
         ))
+        .invoke_handler(tauri::generate_handler![open_pane_window])
         .setup(|app| {
             let show = MenuItem::with_id(app, "show", "Mở NẾP", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Thoát", true, None::<&str>)?;
@@ -51,9 +73,11 @@ fn main() {
         })
         .on_window_event(|w, ev| {
             if let WindowEvent::CloseRequested { api, .. } = ev {
-                api.prevent_close();
-                let _ = w.hide();
-                let _ = w.set_skip_taskbar(true);
+                if w.label() == "main" {
+                    api.prevent_close();
+                    let _ = w.hide();
+                    let _ = w.set_skip_taskbar(true);
+                }
             }
         })
         .run(tauri::generate_context!())
