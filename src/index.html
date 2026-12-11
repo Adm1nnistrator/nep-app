@@ -18,7 +18,8 @@ button:hover{background:var(--soft)}button:focus-visible,input:focus-visible,sel
 .pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}.pri:hover{background:var(--acc);filter:brightness(1.1)}
 .soft{background:var(--soft);border-color:transparent;color:var(--acc);font-weight:600}
 .dng{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--card));border-color:transparent;font-weight:600}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;max-width:100%;min-width:0}
+textarea{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:hidden;overflow-y:auto}
 #app{min-height:100%;width:100%;display:flex;flex-direction:column;padding:12px 16px;gap:var(--gap);max-width:1500px;margin:0 auto}
 #app.wide{max-width:none}
 #app.fit{height:100%;overflow:auto}
@@ -100,20 +101,20 @@ body.is-pop .pane .drag,body.is-pop .pane [data-pm]{display:none!important}
 .cb{appearance:none;width:20px;height:20px;padding:0;flex:none;border:2px solid color-mix(in srgb,var(--ink) 30%,var(--card));border-radius:6px;display:grid;place-items:center;cursor:pointer}
 .cb:checked{background:var(--ok);border-color:var(--ok)}.cb:checked::after{content:"✓";color:#fff;font-size:13px;line-height:1}
 .legend{display:flex;gap:16px;font-size:12px;font-weight:600;padding-top:8px}
-.tasks{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;flex:1 1 0;min-height:0;overflow:hidden}
+.tasks{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;flex:1 1 0;min-height:0;overflow:hidden}
+.tasks>*{min-width:0}
 .dayh{display:flex;align-items:center;gap:6px;background:var(--soft);padding:4px 10px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;margin-top:6px;border:0;width:100%;text-align:left}
 .dayh span{color:var(--acc);font-weight:500}
-.form{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;padding-right:2px}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.form{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;padding-right:2px}
+.row{display:flex;gap:8px;min-width:0}.row>*{flex:1;min-width:0}
 .x{padding:0 6px;border:0;background:none;color:var(--mute)}
 .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--soft);flex:none}
-.ic{position:relative;display:flex}.ic span{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mute)}.ic input,.ic textarea{padding-left:36px}.ic.ta span{top:12px;transform:none}
-.form{border-left:1px solid var(--line);padding-left:14px}.form textarea{resize:vertical;min-height:90px}
+.ic{position:relative;display:flex;min-width:0;width:100%}.ic span{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mute)}.ic input,.ic textarea{padding-left:36px}.ic.ta span{top:10px;transform:none}
+.form{border-left:1px solid var(--line);padding-left:14px}.form textarea{resize:vertical;min-height:42px;max-height:200px;overflow-y:auto;overflow-x:hidden}#fo{min-height:90px}
 #dl .t{padding:5px 6px;gap:8px;font-size:13px;border-bottom:0}#dl .tx{display:none}#dl .t.over{border-radius:8px}
 #imx{position:fixed;display:none;z-index:5;width:22px;height:22px;padding:0;border-radius:50%;background:var(--ink);color:var(--card);border:2px solid var(--card);font-size:11px;line-height:1;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.3)}#imx.on{display:grid}#imx:hover{background:var(--danger);color:#fff}
 .fl2{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:500}.fl2 select{width:auto;max-width:55%;padding:4px 8px}
-.tb button{min-width:34px;height:32px;padding:3px 8px;font-weight:600}.tb select{height:32px;padding:3px 8px}.tb{gap:4px;margin:6px 0}.pane[data-pane="editor"]{overflow:auto}.fl2 button{height:32px;padding:3px 12px}
-#ed{flex:1 1 0;min-height:120px;overflow-y:auto;overflow-wrap:anywhere}
+.tb button{min-width:34px;height:32px;padding:3px 8px;font-weight:600}.tb select{height:32px;padding:3px 8px}.tb{gap:4px;margin:6px 0}.pane[data-pane="editor"]{overflow-y:auto;overflow-x:hidden}.fl2 button{height:32px;padding:3px 12px}
 .fold{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;cursor:pointer}
 .fold:hover{background:color-mix(in srgb,var(--soft) 60%,var(--card))}.fold.sel{background:var(--soft);font-weight:600}
 .fold svg{flex:none}.fold .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fold small{color:var(--mute);font-weight:400}
@@ -122,7 +123,8 @@ body.is-pop .pane .drag,body.is-pop .pane [data-pm]{display:none!important}
 .tb{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .tb button,.tb select{padding:5px 9px;width:auto}.tb input[type=color]{width:34px;height:32px;padding:2px;cursor:pointer}
 .tb label{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--mute)}
-#ed{flex:1;min-height:80px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}
+#ed{flex:1 1 0;width:100%;max-width:100%;min-width:0;min-height:110px;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}
+#ed *{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 #ed:empty::before{content:attr(data-ph);color:var(--mute)}#ed img{width:110px;height:110px;object-fit:cover;border-radius:10px;cursor:zoom-in;margin:3px;vertical-align:top;border:1px solid var(--line)}#ed img:hover{filter:brightness(.92)}.soft svg{vertical-align:-4px;margin-right:4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .chip{background:var(--soft);color:var(--acc);border-radius:20px;padding:2px 10px;font-size:12px;cursor:pointer;border:0}
@@ -137,8 +139,7 @@ body.is-pop .pane .drag,body.is-pop .pane [data-pm]{display:none!important}
 .empty{color:var(--mute);padding:14px 4px}
 @container (max-width:520px){.tasks{grid-template-columns:1fr;overflow-y:auto}.tasks .scroll{min-height:120px}.form{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:10px;overflow:visible}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<div id="app">
+</style></head><body spellcheck="false">
 <div id="app">
 <div class="popbar" id="popbar"><span class="logo" style="width:28px;height:28px;font-size:13px;border-radius:8px">N</span><b id="popt"></b><span style="flex:1"></span><div class="zctl" title="Zoom riêng cửa sổ này (Ctrl + / Ctrl - / Ctrl 0)"><button data-z="-1" aria-label="Thu nhỏ">−</button><button data-z="0" class="zlbl" title="Đặt lại 100%">100%</button><button data-z="1" aria-label="Phóng to">＋</button></div><button class="soft" id="poppin" style="display:none" title="Luôn nổi trên cùng">📌 Ghim</button><button class="pri" id="popdock" title="Ghép lại vào cửa sổ chính">↩ Ghép lại</button></div>
 <header><div class="logo">N</div><div><h1 id="wsn"></h1><p>NẾP · Quản lý công việc &amp; tài liệu cá nhân</p></div><div class="sp"></div><div class="hact"><button id="updb" class="pri" style="display:none" title="Có phiên bản mới"></button><div class="zctl" title="Phóng to / Thu nhỏ (Ctrl + / Ctrl - / Ctrl 0)"><button data-z="-1" aria-label="Thu nhỏ">−</button><button data-z="0" class="zlbl" title="Đặt lại 100%">100%</button><button data-z="1" aria-label="Phóng to">＋</button></div><button id="layb" class="soft" title="Tùy chỉnh hiển thị &amp; bố cục các cửa sổ con">⊞ Bố cục</button><button id="setb" class="soft">⚙ Cài đặt</button></div></header>
@@ -153,10 +154,10 @@ body.is-pop .pane .drag,body.is-pop .pane [data-pm]{display:none!important}
 <div class="legend"><span style="color:var(--ok)">✓ Đã hoàn thành</span><span style="color:var(--warn)">⚠ Sắp đến hạn</span><span style="color:var(--danger)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3 2 21h20zM12 10v5M12 18v.5"/></svg> Quá hạn</span></div></section>
 <section class="pane" data-pane="tasks"><div class="ph"><span class="drag" title="Kéo để đổi vị trí hoặc kéo ra ngoài để tách cửa sổ">⋮⋮</span><span class="ico">☰</span><div><h2>Danh sách công việc</h2><small style="color:var(--mute)">Xem và quản lý công việc theo nhiều ngày</small></div><span class="sp"></span><button class="soft" id="newt">＋ Thêm việc</button><button class="pbtn" data-pm="pop" title="Tách thành cửa sổ riêng">⧉</button><button class="pbtn" data-pm="max" title="Phóng to / Thu nhỏ">⤢</button><button class="pbtn" data-pm="hide" title="Ẩn cửa sổ này">✕</button></div>
 <div class="tasks"><div style="display:flex;flex-direction:column;min-height:0"><input id="q" type="hidden"><input id="fl" type="hidden" value="all"><div class="scroll" id="dl"></div></div>
-<div class="form"><b id="ft">⊕ Thêm công việc mới</b><div class="row"><div class="ic"><span>📅</span><input type="date" id="fd"></div><div class="ic"><span>🕒</span><input type="time" id="fh"></div></div><div class="ic"><span>✎</span><input id="fn" placeholder="Nhập nội dung công việc..."></div><div class="ic ta"><span>🗒</span><textarea id="fo" rows="4" placeholder="Ghi chú hoặc mô tả chi tiết (không bắt buộc)"></textarea></div><div class="row" style="justify-content:flex-end"><button class="dng" id="fx" style="display:none;flex:none">Xóa</button><button class="pri" id="fs" style="flex:none;padding:10px 20px">✓ Lưu công việc</button></div></div></div></section>
-<section class="pane" data-pane="folders"><div class="ph"><span class="drag" title="Kéo để đổi vị trí hoặc kéo ra ngoài để tách cửa sổ">⋮⋮</span><h2>Tài liệu của tôi</h2><span class="sp"></span><button class="soft" id="nf">＋ Thư mục</button><button class="pbtn" data-pm="pop" title="Tách thành cửa sổ riêng">⧉</button><button class="pbtn" data-pm="max" title="Phóng to / Thu nhỏ">⤢</button><button class="pbtn" data-pm="hide" title="Ẩn cửa sổ này">✕</button></div><input id="fq" placeholder="🔍 Tìm kiếm thư mục..." style="margin-bottom:8px"><div class="scroll" id="fw"></div></section>
+<div class="form"><b id="ft">⊕ Thêm công việc mới</b><div class="row"><div class="ic"><span>📅</span><input type="date" id="fd"></div><div class="ic"><span>🕒</span><input type="time" id="fh"></div></div><div class="ic ta"><span>✎</span><textarea id="fn" rows="2" spellcheck="false" placeholder="Nhập nội dung công việc..."></textarea></div><div class="ic ta"><span>🗒</span><textarea id="fo" rows="4" spellcheck="false" placeholder="Ghi chú hoặc mô tả chi tiết (không bắt buộc)"></textarea></div><div class="row" style="justify-content:flex-end"><button class="dng" id="fx" style="display:none;flex:none">Xóa</button><button class="pri" id="fs" style="flex:none;padding:10px 20px">✓ Lưu công việc</button></div></div></div></section>
+<section class="pane" data-pane="folders"><div class="ph"><span class="drag" title="Kéo để đổi vị trí hoặc kéo ra ngoài để tách cửa sổ">⋮⋮</span><h2>Tài liệu của tôi</h2><span class="sp"></span><button class="soft" id="nf">＋ Thư mục</button><button class="pbtn" data-pm="pop" title="Tách thành cửa sổ riêng">⧉</button><button class="pbtn" data-pm="max" title="Phóng to / Thu nhỏ">⤢</button><button class="pbtn" data-pm="hide" title="Ẩn cửa sổ này">✕</button></div><input id="fq" spellcheck="false" placeholder="🔍 Tìm kiếm thư mục..." style="margin-bottom:8px"><div class="scroll" id="fw"></div></section>
 <section class="pane" data-pane="editor"><div class="ph" style="margin-bottom:6px"><span class="drag" title="Kéo để đổi vị trí hoặc kéo ra ngoài để tách cửa sổ">⋮⋮</span><span class="ico">📄</span><h2>Soạn thảo tài liệu</h2><span class="sp"></span><button class="pbtn" data-pm="pop" title="Tách thành cửa sổ riêng">⧉</button><button class="pbtn" data-pm="max" title="Phóng to / Thu nhỏ">⤢</button><button class="pbtn" data-pm="hide" title="Ẩn cửa sổ này">✕</button></div>
-<div class="fl2"><svg width="24" height="20" viewBox="0 0 26 22"><path d="M1 4a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--folder)"/></svg><span id="fp"></span><span style="flex:1"></span><select id="dc" title="Chọn tài liệu"></select><button class="soft" id="nf2">＋ Thư mục</button></div><input id="dn" placeholder="Tên tài liệu...">
+<div class="fl2"><svg width="24" height="20" viewBox="0 0 26 22"><path d="M1 4a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--folder)"/></svg><span id="fp"></span><span style="flex:1"></span><select id="dc" title="Chọn tài liệu"></select><button class="soft" id="nf2">＋ Thư mục</button></div><input id="dn" spellcheck="false" placeholder="Tên tài liệu...">
 <div class="tb">
 <button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><button data-c="strikeThrough"><s>S</s></button>
 <button data-c="justifyLeft" title="Căn trái">⇤</button><button data-c="justifyCenter" title="Căn giữa">↔</button><button data-c="justifyRight" title="Căn phải">⇥</button>
@@ -166,7 +167,7 @@ body.is-pop .pane .drag,body.is-pop .pane [data-pm]{display:none!important}
 <button id="lk">🔗 Liên kết</button><button data-c="undo">↶</button><button data-c="redo">↷</button></div>
 <div class="tb" style="margin-top:0"><button class="soft" id="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>Thêm hình ảnh</button><button class="soft" id="af"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>Đính kèm tệp</button><input type="file" id="fi" accept="image/*" hidden><input type="file" id="ff" hidden multiple></div>
 <div class="chips" id="at"></div>
-<div id="ed" contenteditable="true" data-ph="Bắt đầu nhập nội dung tài liệu tại đây..."></div>
+<div id="ed" contenteditable="true" spellcheck="false" data-ph="Bắt đầu nhập nội dung tài liệu tại đây..."></div>
 <div class="row" style="margin-top:10px;align-items:center"><small id="sv" style="color:var(--mute);flex:1"></small><button class="dng" id="dd" style="flex:none;padding:10px 20px">🗑 Xóa</button><button class="pri" id="ds" style="flex:none;padding:10px 20px">💾 Lưu tài liệu</button></div></section>
 </div></div>
 <button id="imx" title="Xóa ảnh" aria-label="Xóa ảnh">✕</button>
@@ -183,7 +184,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const THEMES={"Mint Green":["#e6f4f1","#ffffff","#12302b","#0f7b5a"],"Ocean Blue":["#e3eefa","#ffffff","#10294a","#1565c0"],"Lavender":["#efe9fb","#ffffff","#2a1f4d","#6a4fc4"],"Soft Pink":["#fbe9ef","#ffffff","#4a1f31","#c2457a"],"Cream Beige":["#f5eee0","#fffdf8","#3b3023","#a0702d"],"Dark Mode":["#12191c","#1d272b","#e6efec","#2fbf96"],"Minimal White":["#f3f3f3","#ffffff","#1a1a1a","#333333"]};
 const KEYS=["bg","card","ink","acc","warn","danger","ok","folder"],KN={bg:"Nền tổng thể",card:"Nền khu vực",ink:"Màu chữ",acc:"Màu nút / tiêu đề",warn:"Cảnh báo",danger:"Quá hạn",ok:"Hoàn thành",folder:"Màu folder"};
 const DEF={bg:"#e6f4f1",card:"#ffffff",ink:"#12302b",acc:"#0f7b5a",warn:"#e8890c",danger:"#d92d2d",ok:"#1fa356",folder:"#f7b928"};
-const APP_VER="1.2.1",REPO="Adm1nnistrator/nep-app";
+const APP_VER="1.2.2",REPO="Adm1nnistrator/nep-app";
 let S;
 function seed(){return{schemaVer:2,ws:"My Workspace",warn:60,colors:{...DEF},cur:null,curDoc:null,tasks:[],folders:[],docs:[]}}
 function migrateState(o){

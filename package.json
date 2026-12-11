@@ -1,1 +1,1 @@
-{"name":"nep","version":"1.2.1","private":true,"scripts":{"dev":"node preview.mjs","tauri":"tauri"},"devDependencies":{"@tauri-apps/cli":"^2"}}
+{"name":"nep","version":"1.2.2","private":true,"scripts":{"dev":"node preview.mjs","tauri":"tauri"},"devDependencies":{"@tauri-apps/cli":"^2"}}
